@@ -1,8 +1,171 @@
-/* Correções recomendadas no topo/seções existentes */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap');
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+:root {
+    --color-white: #fff;
+    --color-pink: #d12f7a;
+    --color-blue: #073fcc;
+    --color-black: #0c0c0c;
+    --color-purple: #5f01ac;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 10px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--color-black);
+    color: var(--color-white);
+    overflow-x: hidden;
+}
+
+/* Header */
+#header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 15px 30px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: transparent;
+    transition: all .3s ease-out;
+    z-index: 10;
+}
+
+.header-title {
+    text-decoration: none;
+}
+
+.header-title h1 {
+    color: var(--color-white);
+    font-size: 2rem;
+    transition: opacity .3s ease;
+}
+
+.header-title h1:hover {
+    opacity: .8;
+}
+
+.navbar {
+    max-width: 350px;
+    width: 100%;
+}
+
+.navbar ul {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    list-style: none;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: var(--color-white);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.navbar ul li a:hover {
+    color: var(--color-pink);
+}
+
+/* Hero / Person */
+#person {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    background: var(--color-black);
+}
+
+.person-content {
+    min-height: 100vh;
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-left: 8%;
+    flex-direction: column;
+    background: var(--color-black);
+}
+
+.person-name {
+    margin-top: 8rem;
+}
+
+.person-content div h1 {
+    color: var(--color-white);
+    padding: 0 4px;
+    position: relative;
+    width: fit-content;
+    font-size: 4.5rem;
+    line-height: 6rem;
+}
+
+.stacks-content {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    margin-top: 4rem;
+}
+
+.stacks-content h3 {
+    color: var(--color-white);
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+}
+
+.stacks {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+}
+
+.stacks ul {
+    list-style: none;
+}
+
+.stacks ul li {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.stacks ul li img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    transition: transform .3s ease;
+}
+
+.stacks ul li div img:hover {
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.person-background {
+    min-height: 100vh;
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    flex-direction: column;
+    background-image: url(img/img1.jpg);
+    background-size: cover;
+    background-position: top center;
+    z-index: 1;
 }
 
 .person-background::after {
@@ -12,31 +175,161 @@
     left: 0;
     height: 100%;
     width: 100%;
-    opacity: .7;
+    opacity: .75;
     z-index: -1;
     background:
-        linear-gradient(90deg, transparent 70%, var(--color-black)),
-        linear-gradient(180deg, transparent 70%, var(--color-black)),
-        linear-gradient(0deg, transparent 70%, var(--color-black));
+        linear-gradient(90deg, var(--color-black) 0%, transparent 45%),
+        linear-gradient(180deg, transparent 60%, var(--color-black));
+}
+
+.wrapper-profile-photo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 240px;
+    height: 240px;
+    padding: 8px;
+    margin: 20px 15px;
+    border-radius: 50%;
+    background: linear-gradient(to top right, #ffa500 0%, #ff1493 100%);
+}
+
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.links {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.links img {
+    width: 32px;
+    height: 32px;
+    filter: brightness(.85);
+    transition: all .3s ease;
+}
+
+.links a img:hover {
+    transform: scale(1.15);
+    filter: brightness(1);
+}
+
+/* About */
+#about {
+    min-height: 100vh;
+    width: 100%;
+    background: var(--color-black);
+    display: flex;
+    color: var(--color-white);
+}
+
+.background-about {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.img-wrapper {
+    height: 100%;
+    width: 100%;
+    position: relative;
+}
+
+.img-wrapper::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, transparent 50%, var(--color-black));
+}
+
+.img-wrapper img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+.box-about {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    width: 50%;
+    padding: 4rem;
+}
+
+.section-subtitle h2 {
+    font-size: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.section-subtitle h2 span span {
+    padding: 3px 8px;
+    border-radius: 4px;
+    color: var(--color-black);
+    background: var(--color-white);
+}
+
+.box-about h3 {
+    margin: 2.5rem 0;
+    font-size: 2rem;
+    line-height: 1.4;
 }
 
 .box-about h3 span {
     display: inline-block;
-    width: fit-content;
     padding: 2px 6px;
     border-radius: 4px;
     color: var(--color-black);
     background: var(--color-pink);
 }
 
+.box-about h4 {
+    margin: 1rem 0;
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #d4d4d4;
+}
+
 .box-about h4 span {
-    display: inline;
-    padding: 2px 4px;
-    color: var(--color-blue);
+    color: #5ea1ff;
     font-weight: 700;
 }
 
-/* Seção de Projetos */
+.button-cta {
+    margin-top: 3rem;
+}
+
+.button-cta a {
+    display: inline-block;
+    padding: 12px 24px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: .1rem;
+    color: var(--color-black);
+    background: var(--color-white);
+    text-decoration: none;
+    border-radius: 10px;
+    transition: transform .2s ease, background .2s ease;
+}
+
+.button-cta a:hover {
+    background: var(--color-pink);
+    color: var(--color-white);
+    transform: translateY(-2px);
+}
+
+/* Projects */
 #projects {
     min-height: 100vh;
     width: 100%;
@@ -69,7 +362,6 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 1.4rem;
-    height: auto;
 }
 
 .image-project {
@@ -78,9 +370,6 @@
     border-radius: 12px;
     overflow: hidden;
     background: #090909;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 .image-project img {
@@ -88,11 +377,6 @@
     height: 100%;
     object-fit: cover;
     object-position: top center;
-    transition: transform 0.35s ease;
-}
-
-.card-project:hover .image-project img {
-    transform: scale(1.03);
 }
 
 .card-project > span {
@@ -126,7 +410,7 @@
     text-decoration: none;
     color: var(--color-white);
     background: var(--color-purple);
-    transition: opacity 0.25s ease, transform 0.2s ease;
+    transition: opacity .25s ease, transform .2s ease;
 }
 
 .cta-project a:last-child {
@@ -134,11 +418,10 @@
 }
 
 .cta-project a:hover {
-    opacity: 0.9;
+    opacity: .9;
     transform: translateY(-2px);
 }
 
-/* Customização setas/paginação do Swiper no tema escuro */
 .swiper-button-next,
 .swiper-button-prev {
     color: var(--color-white);
@@ -148,7 +431,7 @@
     background: var(--color-pink);
 }
 
-/* Contato */
+/* Contacts */
 #contacts {
     background: #090909;
     color: var(--color-white);
@@ -217,16 +500,15 @@
 
 .container-footer h3 {
     font-size: 1.8rem;
-    margin-top: 0.4rem;
+    margin-top: .4rem;
 }
 
-/* Responsividade */
+/* Responsivo */
 @media (max-width: 900px) {
     #person,
     #about {
         flex-direction: column;
         height: auto;
-        min-height: 100vh;
     }
 
     .person-content,
@@ -234,11 +516,15 @@
     .background-about,
     .box-about {
         width: 100%;
-        height: auto;
+        min-height: auto;
+    }
+
+    .person-content {
+        padding: 9rem 2rem 4rem;
     }
 
     .person-background {
-        padding: 5rem 2rem;
+        padding: 4rem 2rem;
     }
 
     .box-about {
